@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ember Standard — Turn-Based Tactics</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true"></div>
+      <div>
+        <h1>EMBER STANDARD</h1>
+        <p>Turn-based tactics of the Cinder Vale</p>
+      </div>
+    </div>
+    <div id="objective" class="objective">
+      <strong>Objective:</strong> Rout Captain Vhar's warband — defeat all 8 foes.
+      <span class="objective-sub">Hold the ford. Forest = cover · Hill = +range · Ruin = wall</span>
+    </div>
+    <div class="top-actions">
+      <div id="roundBadge" class="round-badge">ROUND 1 · YOUR PHASE</div>
+      <button id="helpBtn" type="button">? Help (H)</button>
+      <button id="restartBtn" type="button">↻ Restart</button>
+      <button id="soundBtn" type="button">♪ Sound on</button>
+    </div>
+  </header>
+
+  <section id="initiativeBar" aria-label="Turn order">
+    <span class="initiative-label">TURN ORDER →</span>
+    <div id="initiativeTrack"></div>
+    <span class="initiative-note">grey = acted</span>
+  </section>
+
+  <main id="layout">
+    <section id="boardWrap">
+      <canvas id="board" width="864" height="648" tabindex="0"
+        aria-label="Tactics board. Click a blue unit, then a highlighted tile to move, then a red foe to attack."></canvas>
+      <div id="phaseBanner" class="hidden"></div>
+      <div id="endOverlay" class="hidden"></div>
+      <div id="boardFooter">
+        <span id="hint">Select a blue unit — blue tiles: move · red tiles: attack range</span>
+        <span class="footer-keys">Click select/move/attack · WASD/←↑↓→ cursor · Enter confirm · Esc cancel · E end phase · Space wait</span>
+      </div>
+    </section>
+
+    <aside id="sidePanel">
+      <section id="unitCard" class="panel"></section>
+      <section id="forecastCard" class="panel"></section>
+      <section class="panel actions-panel">
+        <h2>Actions</h2>
+        <div id="actionButtons"></div>
+        <button id="endPhaseBtn" type="button" class="end-phase">▶ END PHASE (E)</button>
+        <p class="tiny">Each unit may move once and act once, in either order. Foes counterattack if you stand in their range.</p>
+      </section>
+      <section class="panel log-panel">
+        <h2>Battle log</h2>
+        <ol id="battleLog"></ol>
+      </section>
+      <section class="panel legend-panel">
+        <h2>Terrain</h2>
+        <ul class="legend">
+          <li><i class="sw forest"></i>Forest — cover: −25% to be hit, costs 2 to enter</li>
+          <li><i class="sw hill"></i>Hill — +1 range &amp; +10% hit for ranged, costs 2</li>
+          <li><i class="sw water"></i>River — impassable (cross at the ford)</li>
+          <li><i class="sw ruin"></i>Ruin — wall: blocks movement &amp; shots</li>
+          <li><i class="sw ford"></i>Ford — shallow crossing, costs 2</li>
+        </ul>
+      </section>
+    </aside>
+  </main>
+</div>
+
+<div id="helpOverlay" class="hidden" role="dialog" aria-label="How to play">
+  <div class="help-card">
+    <h2>How to play — Ember Standard</h2>
+    <p><strong>Win:</strong> defeat all 8 foes. <strong>Lose:</strong> all 5 of your company fall, or Captain Vhar holds the ford for 12 rounds.</p>
+    <ul>
+      <li><strong>Select</strong> a blue unit. Blue tiles are where it can move (terrain costs apply); red outlines are foes it can attack.</li>
+      <li><strong>Forecast first:</strong> hover or click a foe to see hit %, damage, crit and the counterattack before you commit. Click again / Enter to strike.</li>
+      <li><strong>Positioning:</strong> forest gives cover (−25% hit), hills extend ranged reach, ruins block shots. An ally beside your target grants <em>Flanking</em> (+15% hit, +2 dmg).</li>
+      <li><strong>Abilities</strong> (one per hero, 3-round cooldown): Shield Slam stuns · Piercing Shot ignores cover · Ember Nova burns a 3×3 · Mend heals · Shadowstep teleports.</li>
+      <li><strong>Turn order</strong> strip (top) is sorted by Speed; greyed portraits have acted. You command your whole company, then the warband answers.</li>
+      <li><strong>Keys:</strong> WASD/arrows move cursor, Enter confirm, Esc cancel, Space wait, E end phase, H help.</li>
+    </ul>
+    <button id="helpClose" type="button">Back to battle</button>
+  </div>
+</div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
